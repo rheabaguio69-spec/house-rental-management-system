@@ -1,0 +1,49 @@
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  background-color: #0c6722; /* Green */
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.print-btn:hover {
+  background-color: #218838;
+}
+
+.print-btn .icon {
+  margin-right: 6px;
+  font-size: 16px;
+}
+
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+@media print {
+  body {
+    font-size: 13px;
+    margin: 0;
+    padding: 10mm;
+    max-width: 100%;;
+  }
+
+  .header img {
+    max-height: 70px;
+  }
+
+  .section, .info-table, .desc-table, .footer {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-btn {
+    display: none !important; /* Hide print button on print */
+  }
+}
+
